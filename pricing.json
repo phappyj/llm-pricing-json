@@ -1,9 +1,9 @@
 {
   "name": "LLM API pricing and AI subscription plans",
   "source": "https://aicostdesk.com",
-  "lastUpdated": "2026-11-25",
-  "lastUpdatedLabel": "November 25, 2026",
-  "updatedAt": "2026-11-25",
+  "lastUpdated": "2026-12-01",
+  "lastUpdatedLabel": "December 1, 2026",
+  "updatedAt": "2026-12-01",
   "currency": "USD",
   "units": {
     "models": "USD per 1,000,000 tokens",
@@ -12,7 +12,7 @@
     "videoModels": "USD per second of video"
   },
   "notes": [
-    "Every price below is the standard, short-context list price published on the provider's own pricing page as of 2026-11-25.",
+    "Every price below is the standard, short-context list price published on the provider's own pricing page as of 2026-12-01.",
     "contextWindow is null where the context size is not tracked in this dataset. The model's note records any long-context surcharge threshold instead.",
     "DeepSeek prices are peak rates; off-peak is half price and is noted per model.",
     "Prices change without notice. Check the provider page linked in sourceUrl before committing to a budget.",
@@ -144,11 +144,11 @@
       "name": "Gemini 4 Carbon",
       "provider": "Google",
       "tier": "flagship",
-      "input": 2.0,
-      "cachedInput": 0.1,
-      "output": 10.0,
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
       "contextWindow": null,
-      "note": "Promotional rate through Nov 30, 2026 — rises to $4 / $20 on Dec 1, 2026.",
+      "note": "Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
     },
     {
@@ -156,11 +156,11 @@
       "name": "Gemini 4 Argon",
       "provider": "Google",
       "tier": "flagship",
-      "input": 2.0,
-      "cachedInput": 0.1,
-      "output": 10.0,
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
       "contextWindow": null,
-      "note": "Cheaper-to-run Gemini 4 reasoning; promo through Nov 30, 2026, then $4 / $20.",
+      "note": "Cheaper-to-run Gemini 4 reasoning; $4 / $20 standard rate since Dec 1, 2026.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
     },
     {
@@ -538,25 +538,6 @@
   ],
   "upcomingChanges": [
     {
-      "effective": "2026-12-01",
-      "provider": "Google",
-      "affectedModels": [
-        "gemini-4-carbon",
-        "gemini-4-argon"
-      ],
-      "change": "promotional-pricing-ends",
-      "unit": "USD per 1,000,000 tokens",
-      "before": {
-        "input": 2.0,
-        "output": 10.0
-      },
-      "after": {
-        "input": 4.0,
-        "output": 20.0
-      },
-      "summary": "Gemini 4 Carbon and Gemini 4 Argon double on December 1, 2026: $2 / $10 becomes $4 / $20 per 1M tokens (input / output)."
-    },
-    {
       "effective": "2027-01-01",
       "provider": "Google",
       "affectedModels": [
@@ -576,6 +557,27 @@
     }
   ],
   "recentChanges": [
+    {
+      "date": "2026-12-01",
+      "provider": "Google",
+      "affectedModels": [
+        "gemini-4-carbon",
+        "gemini-4-argon"
+      ],
+      "change": "promotional-pricing-ended",
+      "unit": "USD per 1,000,000 tokens",
+      "before": {
+        "input": 2.0,
+        "output": 10.0,
+        "cachedInput": 0.1
+      },
+      "after": {
+        "input": 4.0,
+        "output": 20.0,
+        "cachedInput": 0.2
+      },
+      "text": "Gemini 4 Carbon and Gemini 4 Argon left promotional pricing on December 1, 2026: $2 / $10 became $4 / $20 per 1M tokens (input / output) and cached input doubled from $0.10 to $0.20."
+    },
     {
       "date": "2026-11-18",
       "text": "DeepSeek stopped billing server-side search and fetch tool calls separately; results now bill as model tokens."

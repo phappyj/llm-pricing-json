@@ -1,4 +1,4 @@
-# LLM API Pricing (JSON) — November 2026
+# LLM API Pricing (JSON) — December 2026
 
 A machine-readable list-price sheet for LLM APIs, kept in one plain JSON file so your code, your
 spreadsheet or your agent can read current prices without scraping five vendor pages.
@@ -7,30 +7,32 @@ spreadsheet or your agent can read current prices without scraping five vendor p
 and the current image / video generation rates. All prices are in **USD** and, for text models,
 **per 1,000,000 tokens** unless stated otherwise.
 
-Prices were checked against each provider's own pricing page on **25 November 2026**
+Prices were checked against each provider's own pricing page on **1 December 2026**
 (`lastUpdated` in the JSON). The same data powers the cost calculators on
 **[aicostdesk.com](https://aicostdesk.com/)**.
 
 ---
 
-## ⚠️ Gemini 4 prices double on 1 December 2026
+## ✅ Gemini 4 prices doubled on 1 December 2026
 
-**Gemini 4 Carbon and Gemini 4 Argon** are on a promotional rate until 30 November 2026. On
-**1 December 2026** both go from **$2 / $10** to **$4 / $20** per 1M tokens (input / output).
-
-If you sized a Gemini 4 pipeline against today's list price, the model cost in that pipeline
-roughly doubles in a few days:
+**Gemini 4 Carbon and Gemini 4 Argon** left promotional pricing on **1 December 2026**. Both went
+from **$2 / $10** to **$4 / $20** per 1M tokens (input / output), and cached input went from
+$0.10 to $0.20. The prices in `pricing.json` are the new, post-promotion rates.
 
 | Model | Until 30 Nov 2026 | From 1 Dec 2026 | Change |
 | --- | ---: | ---: | --- |
 | Gemini 4 Carbon | $2.00 in / $10.00 out | $4.00 in / $20.00 out | ×2 |
 | Gemini 4 Argon | $2.00 in / $10.00 out | $4.00 in / $20.00 out | ×2 |
 
-The same warning is in `pricing.json` under `upcomingChanges`, with the `before` and `after`
-prices, so you can branch on it in code instead of hard-coding the date.
+The move is recorded in `pricing.json` under `recentChanges`, with the `before` and `after`
+prices, so you can diff it in code instead of trusting a changelog.
+
+Two side effects, if you sized a Gemini 4 pipeline against November's table: both models now cost
+more than **Gemini 4 Neon** ($3.00 / $15.00), and **GPT-6.2 Sol** at $2.00 / $10.00 is half the price
+for identical volume.
 
 A second hike is already scheduled: **Gemini 3.8 Flash** goes from **$0.75 / $3.75** to
-**$1.50 / $7.50** per 1M tokens on **1 January 2027**.
+**$1.50 / $7.50** per 1M tokens on **1 January 2027** (`upcomingChanges`).
 
 ---
 
@@ -47,7 +49,7 @@ Top-level shape of `pricing.json`:
 ```json
 {
   "source": "https://aicostdesk.com",
-  "lastUpdated": "2026-11-25",
+  "lastUpdated": "2026-12-01",
   "currency": "USD",
   "units": { "models": "USD per 1,000,000 tokens", "plans": "USD per month" },
   "models": [
@@ -56,11 +58,11 @@ Top-level shape of `pricing.json`:
       "name": "Gemini 4 Carbon",
       "provider": "Google",
       "tier": "flagship",
-      "input": 2.0,
-      "cachedInput": 0.1,
-      "output": 10.0,
+      "input": 4.0,
+      "cachedInput": 0.2,
+      "output": 20.0,
       "contextWindow": null,
-      "note": "Promotional rate through Nov 30, 2026 — rises to $4 / $20 on Dec 1, 2026.",
+      "note": "Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026.",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
     }
   ],
@@ -146,7 +148,7 @@ git clone https://github.com/phappyj/llm-pricing-json.git
 
 ---
 
-## LLM API prices, per 1M tokens (25 November 2026)
+## LLM API prices, per 1M tokens (1 December 2026)
 
 Standard, short-context list prices. Cached input is the cache-hit rate where the vendor offers one.
 
@@ -163,8 +165,8 @@ Standard, short-context list prices. Cached input is the cache-hit rate where th
 | Claude Opus 5.5 | Anthropic | flagship | $4.00 | $0.20 | $20.00 | Strong general reasoning at Opus tier. |
 | Claude Sonnet 5.5 | Anthropic | mid | $2.00 | $0.10 | $10.00 | The workhorse tier for coding and production apps. |
 | Claude Haiku 5.5 | Anthropic | budget | $0.10 | $0.01 | $0.50 | Rate applies to prompts up to 100K tokens; above that $0.50 / $2.50. |
-| Gemini 4 Carbon | Google | flagship | $2.00 | $0.10 | $10.00 | Promotional rate through Nov 30, 2026 — rises to $4 / $20 on Dec 1, 2026. |
-| Gemini 4 Argon | Google | flagship | $2.00 | $0.10 | $10.00 | Cheaper-to-run Gemini 4 reasoning; promo through Nov 30, 2026, then $4 / $20. |
+| Gemini 4 Carbon | Google | flagship | $4.00 | $0.20 | $20.00 | Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026. |
+| Gemini 4 Argon | Google | flagship | $4.00 | $0.20 | $20.00 | Cheaper-to-run Gemini 4 reasoning; $4 / $20 standard rate since Dec 1, 2026. |
 | Gemini 4 Neon | Google | flagship | $3.00 | $0.15 | $15.00 | 1M-token context, long-decode output. |
 | Gemini 4 Hydrogen | Google | mid | $1.50 | $0.075 | $7.50 | Fast, low-cost Gemini 4 tier. |
 | Gemini 3.8 Flash | Google | mid | $0.75 | $0.075 | $3.75 | Promotional rate through Dec 31, 2026 — doubles to $1.50 / $7.50 on Jan 1, 2027. |
