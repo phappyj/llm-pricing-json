@@ -170,7 +170,7 @@ git clone https://github.com/phappyj/llm-pricing-json.git
 
 ---
 
-## LLM API prices, per 1M tokens (1 December 2026)
+## LLM API prices, per 1M tokens (8 December 2026)
 
 Standard, short-context list prices. Cached input is the cache-hit rate where the vendor offers one.
 
@@ -278,7 +278,7 @@ What these numbers deliberately leave out:
 ## Related tools on aicostdesk.com
 
 - **[Interactive LLM API cost calculator](https://aicostdesk.com/llm-api-calculator)** — requests,
-  tokens, cache hit rate → monthly bill, side by side across all 20 models.
+  tokens, cache hit rate → monthly bill, side by side across all 21 models.
 - **[Subscription vs API](https://aicostdesk.com/subscription-vs-api)** — when a $20 or $200 plan
   beats metered API pricing for your volume.
 - **[Model comparisons](https://aicostdesk.com/compare/)** — head-to-head pages for 30+ pairs,
