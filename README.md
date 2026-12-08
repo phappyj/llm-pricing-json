@@ -3,13 +3,35 @@
 A machine-readable list-price sheet for LLM APIs, kept in one plain JSON file so your code, your
 spreadsheet or your agent can read current prices without scraping five vendor pages.
 
-20 LLM API models from OpenAI, Anthropic, Google, DeepSeek and xAI, plus 20 AI subscription plans
+21 LLM API models from OpenAI, Anthropic, Google, DeepSeek and xAI, plus 22 AI subscription plans
 and the current image / video generation rates. All prices are in **USD** and, for text models,
 **per 1,000,000 tokens** unless stated otherwise.
 
-Prices were checked against each provider's own pricing page on **1 December 2026**
+Prices were checked against each provider's own pricing page on **8 December 2026**
 (`lastUpdated` in the JSON). The same data powers the cost calculators on
 **[aicostdesk.com](https://aicostdesk.com/)**.
+
+---
+
+## Correction, 8 December 2026
+
+No list price moved in the 8 December re-read of the whole set, but two notes were wrong and are fixed: OpenAI's
+long-context step applies above **272,000** input tokens (not 200,000), and OpenAI does bill cache writes —
+**$2.50** per 1M tokens for a 30-minute cache and **$5.00** for 12 hours. `recentChanges` carries the correction
+with the old and new wording.
+
+## Added, 8 December 2026
+
+Three entries joined the file the same day:
+
+| Entry | Price | What it is |
+| --- | --- | --- |
+| **ChatGPT Pro 500** (plan) | $500 / month | OpenAI's top Pro tier: Ultrafast for GPT-6 Astra and GPT-6.1 Sol, and twice the Pro 100 Work and Codex allowance. |
+| **GitHub Copilot Max** (plan) | $100 / month | 20,000 AI credits a month — 10,000 base plus a 10,000 flex allotment, $200 of usage at 1 credit = $0.01 — and priority access to premium models. |
+| **Grok Build 0.1** (model) | $1.00 in / $0.20 cached / $2.00 out per 1M | Retired: xAI ended the model on **November 19, 2026**, so the row keeps its last published rate and says so in `note`. Prompts of 200K+ tokens were billed double. |
+
+Prices come from OpenAI's Pro tiers help article, GitHub's usage-based billing documentation and
+xAI's release notes. The file now carries **21 models** and **22 plans**.
 
 ---
 
@@ -155,7 +177,7 @@ Standard, short-context list prices. Cached input is the cache-hit rate where th
 <!-- MODELS -->
 | Model | Provider | Tier | Input | Cached input | Output | Long-context / notes |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| GPT-6.2 Astra | OpenAI | flagship | $8.00 | $0.40 | $40.00 | Long context (>200K) is $16 / $60. |
+| GPT-6.2 Astra | OpenAI | flagship | $8.00 | $0.40 | $40.00 | Long context (>272K) is $16 / $60. |
 | GPT-6.2 Sol | OpenAI | mid | $2.00 | $0.10 | $10.00 | Current Sol generation; long context $4 / $15. |
 | GPT-6.1 Terra | OpenAI | mid | $1.00 | $0.05 | $5.00 | Long context $2 / $7.50. |
 | GPT-6 Luna | OpenAI | budget | $0.10 | $0.01 | $0.50 | Cheapest GPT-6 family model; long context $0.20 / $0.75. |
@@ -175,16 +197,18 @@ Standard, short-context list prices. Cached input is the cache-hit rate where th
 | DeepSeek V4 Pro | DeepSeek | mid | $1.32 | $0.044 | $3.96 | Peak rate. Off-peak (half price): $0.66 / $1.98. |
 | Grok 4.7 | xAI | flagship | $2.00 | $0.50 | $6.00 | Prompts of 200K+ tokens are billed at $4 / $12. |
 | Grok 4.3 | xAI | mid | $1.25 | $0.20 | $2.50 | 1M context; 200K+ prompts at $2.50 / $5. |
+| Grok Build 0.1 | xAI | mid | $1.00 | $0.20 | $2.00 | **Retired November 19, 2026**; last published rate. 200K+ prompts were $2 / $0.40 / $4. |
 
 <details>
-<summary><strong>Subscription plans, USD / month (20 plans)</strong></summary>
+<summary><strong>Subscription plans, USD / month (22 plans)</strong></summary>
 
 | Plan | Vendor | $/month | Billed annually ($/month eq.) | Includes |
 | --- | --- | ---: | ---: | --- |
 | ChatGPT Go | OpenAI | $8.00 | — | Entry plan; may show ads. |
 | ChatGPT Plus | OpenAI | $20.00 | — | GPT-6.2 models, Codex, deep research. |
 | ChatGPT Pro 100 | OpenAI | $100.00 | — | Higher Work and Codex usage. |
-| ChatGPT Pro 200 | OpenAI | $200.00 | — | More usage; GPT-6.2 Sol in Codex. |
+| ChatGPT Pro 200 | OpenAI | $200.00 | — | GPT-6.2 Sol Ultrafast in Codex; highest usage short of Pro 500. |
+| ChatGPT Pro 500 | OpenAI | $500.00 | — | Ultrafast for GPT-6 Astra and GPT-6.1 Sol; twice the Pro 100 Work and Codex allowance. |
 | Claude Pro | Anthropic | $20.00 | $17.00 | $17/mo if billed annually ($200 up front). |
 | Claude Max | Anthropic | $100.00 | — | 5x Pro usage + $100/mo API credits. |
 | Claude Ultra | Anthropic | $200.00 | — | 10x Pro weekly usage, no 5-hour cap. |
@@ -193,6 +217,7 @@ Standard, short-context list prices. Cached input is the cache-hit rate where th
 | Google AI Ultra (5x) | Google | $99.99 | — | 5x Pro usage. |
 | GitHub Copilot Pro | GitHub | $10.00 | — | Includes $15/mo in AI credits. |
 | GitHub Copilot Pro+ | GitHub | $39.00 | — | Premium models + $70/mo credits. |
+| GitHub Copilot Max | GitHub | $100.00 | — | 20,000 AI credits/mo (10,000 base + 10,000 flex, $200 of usage); priority access to premium models. |
 | Cursor Plus | Cursor | $8.00 | — | Grok models only on this tier. |
 | Cursor Premium | Cursor | $30.00 | — | 4x Plus usage; 3rd-party models at API price. |
 | Cursor Super | Cursor | $100.00 | — | 15x Plus usage. |
