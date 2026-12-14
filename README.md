@@ -3,13 +3,31 @@
 A machine-readable list-price sheet for LLM APIs, kept in one plain JSON file so your code, your
 spreadsheet or your agent can read current prices without scraping five vendor pages.
 
-21 LLM API models from OpenAI, Anthropic, Google, DeepSeek and xAI, plus 22 AI subscription plans
+22 LLM API models from OpenAI, Anthropic, Google, DeepSeek and xAI, plus 25 AI subscription plans
 and the current image / video generation rates. All prices are in **USD** and, for text models,
 **per 1,000,000 tokens** unless stated otherwise.
 
-Prices were checked against each provider's own pricing page on **8 December 2026**
+Prices were checked against each provider's own pricing page on **14 December 2026**
 (`lastUpdated` in the JSON). The same data powers the cost calculators on
 **[aicostdesk.com](https://aicostdesk.com/)**.
+
+---
+
+## Changed, 14 December 2026
+
+**GPT-6.3 Astra** is OpenAI's flagship from 11 December 2026, at the same **$8.00 in / $40.00 out**
+per 1M tokens (cached input $0.40; long context above 272K tokens $16.00 / $60.00). GPT-6.2 Astra
+still answers requests, so its row stays at its last published standard rate and its note says it is
+the previous generation and that Fast mode is $24 / $120.
+
+Three plan tiers joined the file: **Grok Ultra $200** (50x Plus usage), **Midjourney Mega $120** a
+month or $96 annual, and **Runway Max $95** a month or $76 annual. **Lindy Team** is now **$49.99**
+for 5,000 credits a seat (was $29.99 for 3,000). The file carries **22 models** and **25 plans**.
+
+Nothing else moved: Claude, Gemini (including 3.8 Flash's scheduled 1 January increase), DeepSeek,
+Grok, Copilot, Cursor, Midjourney, Runway, Manus, Devin, Replit, Lovable, Meta Muse and Pickle all
+read back at the same list prices. `upcomingChanges` still carries the Gemini 3.8 Flash increase and
+the Gemini 4 Argon retirement on 15 December 2026.
 
 ---
 
