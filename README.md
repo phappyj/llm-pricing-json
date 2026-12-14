@@ -188,62 +188,66 @@ git clone https://github.com/phappyj/llm-pricing-json.git
 
 ---
 
-## LLM API prices, per 1M tokens (8 December 2026)
+## LLM API prices, per 1M tokens (14 December 2026)
 
 Standard, short-context list prices. Cached input is the cache-hit rate where the vendor offers one.
 
 <!-- MODELS -->
 | Model | Provider | Tier | Input | Cached input | Output | Long-context / notes |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| GPT-6.2 Astra | OpenAI | flagship | $8.00 | $0.40 | $40.00 | Long context (>272K) is $16 / $60. |
-| GPT-6.2 Sol | OpenAI | mid | $2.00 | $0.10 | $10.00 | Current Sol generation; long context $4 / $15. |
-| GPT-6.1 Terra | OpenAI | mid | $1.00 | $0.05 | $5.00 | Long context $2 / $7.50. |
-| GPT-6 Luna | OpenAI | budget | $0.10 | $0.01 | $0.50 | Cheapest GPT-6 family model; long context $0.20 / $0.75. |
+| GPT-6.3 Astra | OpenAI | flagship | $8.00 | $0.40 | $40.00 | OpenAI's flagship since December 11, 2026. Long context (>272K) is $16 / $60 with $0.80 cached input; cache writes $20 (30m) / $40 (12h). |
+| GPT-6.2 Astra | OpenAI | flagship | $8.00 | $0.40 | $40.00 | Previous-generation flagship; GPT-6.3 Astra replaced it in the standard table on Dec 11, 2026. Long context (>272K) is $16 / $60; cache writes $10 (30m) / $20 (12h). Fast mode is $24 / $120. |
+| GPT-6.2 Sol | OpenAI | mid | $2.00 | $0.10 | $10.00 | Long context (>272K) $4 / $15; cache writes $2.50 (30m) / $5.00 (12h). |
+| GPT-6.1 Terra | OpenAI | mid | $1.00 | $0.05 | $5.00 | Long context (>272K) $2 / $7.50. |
+| GPT-6 Luna | OpenAI | budget | $0.10 | $0.01 | $0.50 | Cheapest GPT-6 family model; long context (>272K) $0.20 / $0.75. |
 | GPT-5.4 mini | OpenAI | budget | $0.75 | $0.075 | $4.50 | Previous-generation mini tier. |
 | GPT-5.4 nano | OpenAI | budget | $0.20 | $0.02 | $1.25 | Previous-generation nano tier. |
 | Claude Fable 5.2 | Anthropic | flagship | $8.00 | $0.20 | $40.00 | Cache writes $10 (5m) / $16 (1h). |
-| Claude Opus 5.5 | Anthropic | flagship | $4.00 | $0.20 | $20.00 | Strong general reasoning at Opus tier. |
-| Claude Sonnet 5.5 | Anthropic | mid | $2.00 | $0.10 | $10.00 | The workhorse tier for coding and production apps. |
+| Claude Opus 5.5 | Anthropic | flagship | $4.00 | $0.20 | $20.00 | Strong general reasoning at Opus tier; cache writes $5 (5m) / $8 (1h). |
+| Claude Sonnet 5.5 | Anthropic | mid | $2.00 | $0.10 | $10.00 | The workhorse tier for coding and production apps; cache writes $2.50 (5m) / $4 (1h). |
 | Claude Haiku 5.5 | Anthropic | budget | $0.10 | $0.01 | $0.50 | Rate applies to prompts up to 100K tokens; above that $0.50 / $2.50. |
-| Gemini 4 Carbon | Google | flagship | $4.00 | $0.20 | $20.00 | Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026. |
-| Gemini 4 Argon | Google | flagship | $4.00 | $0.20 | $20.00 | Cheaper-to-run Gemini 4 reasoning; $4 / $20 standard rate since Dec 1, 2026. |
-| Gemini 4 Neon | Google | flagship | $3.00 | $0.15 | $15.00 | 1M-token context, long-decode output. |
-| Gemini 4 Hydrogen | Google | mid | $1.50 | $0.075 | $7.50 | Fast, low-cost Gemini 4 tier. |
+| Gemini 4 Carbon | Google | flagship | $4.00 | $0.20 | $20.00 | Standard rate since Dec 1, 2026; the $2 / $10 promotional rate ended Nov 30, 2026. Implicit caching only. |
+| Gemini 4 Argon | Google | flagship | $4.00 | $0.20 | $20.00 | Retired Dec 15, 2026: requests route to Gemini 4 Carbon at the same $4 / $20. Implicit caching only. |
+| Gemini 4 Neon | Google | flagship | $3.00 | $0.15 | $15.00 | 1M-token context, long-decode output; implicit caching only, no cache-write fee. |
+| Gemini 4 Hydrogen | Google | mid | $1.50 | $0.075 | $7.50 | Fast, low-cost Gemini 4 tier; implicit caching only, no cache-write fee. |
 | Gemini 3.8 Flash | Google | mid | $0.75 | $0.075 | $3.75 | Promotional rate through Dec 31, 2026 — doubles to $1.50 / $7.50 on Jan 1, 2027. |
 | Gemini 3.5 Flash-Lite | Google | budget | $0.30 | $0.03 | $2.50 | High-volume lightweight tasks. |
-| DeepSeek Flash | DeepSeek | budget | $0.30 | $0.006 | $1.20 | Peak rate. Off-peak (half price): $0.15 / $0.60. |
-| DeepSeek V4 Pro | DeepSeek | mid | $1.32 | $0.044 | $3.96 | Peak rate. Off-peak (half price): $0.66 / $1.98. |
+| DeepSeek Flash | DeepSeek | budget | $0.30 | $0.006 | $1.20 | Peak rate. Off-peak (half price): $0.15 / $0.60. Peak is 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri. |
+| DeepSeek V4 Pro | DeepSeek | mid | $1.32 | $0.044 | $3.96 | Peak rate. Off-peak (half price): $0.66 / $1.98. Peak is 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri. |
 | Grok 4.7 | xAI | flagship | $2.00 | $0.50 | $6.00 | Prompts of 200K+ tokens are billed at $4 / $12. |
 | Grok 4.3 | xAI | mid | $1.25 | $0.20 | $2.50 | 1M context; 200K+ prompts at $2.50 / $5. |
 | Grok Build 0.1 | xAI | mid | $1.00 | $0.20 | $2.00 | **Retired November 19, 2026**; last published rate. 200K+ prompts were $2 / $0.40 / $4. |
 
 <details>
-<summary><strong>Subscription plans, USD / month (22 plans)</strong></summary>
+<summary><strong>Subscription plans, USD / month (25 plans)</strong></summary>
 
 | Plan | Vendor | $/month | Billed annually ($/month eq.) | Includes |
 | --- | --- | ---: | ---: | --- |
 | ChatGPT Go | OpenAI | $8.00 | — | Entry plan; may show ads. |
-| ChatGPT Plus | OpenAI | $20.00 | — | GPT-6.2 models, Codex, deep research. |
+| ChatGPT Plus | OpenAI | $20.00 | — | GPT-6.3 models, Codex, deep research. |
 | ChatGPT Pro 100 | OpenAI | $100.00 | — | Higher Work and Codex usage. |
 | ChatGPT Pro 200 | OpenAI | $200.00 | — | GPT-6.2 Sol Ultrafast in Codex; highest usage short of Pro 500. |
-| ChatGPT Pro 500 | OpenAI | $500.00 | — | Ultrafast for GPT-6 Astra and GPT-6.1 Sol; twice the Pro 100 Work and Codex allowance. |
+| ChatGPT Pro 500 | OpenAI | $500.00 | — | Ultrafast for GPT-6 Astra and GPT-6.1 Sol, plus twice the Pro 100 Work and Codex allowance. |
 | Claude Pro | Anthropic | $20.00 | $17.00 | $17/mo if billed annually ($200 up front). |
 | Claude Max | Anthropic | $100.00 | — | 5x Pro usage + $100/mo API credits. |
-| Claude Ultra | Anthropic | $200.00 | — | 10x Pro weekly usage, no 5-hour cap. |
+| Claude Ultra | Anthropic | $200.00 | — | 10x Pro weekly usage, no 5-hour cap, $200/mo API credits. |
 | Google AI Plus | Google | $4.99 | — | 2x free usage, 400GB storage. |
 | Google AI Pro | Google | $19.99 | $16.67 | $199.99/yr annual option, 5TB storage. |
 | Google AI Ultra (5x) | Google | $99.99 | — | 5x Pro usage. |
 | GitHub Copilot Pro | GitHub | $10.00 | — | Includes $15/mo in AI credits. |
 | GitHub Copilot Pro+ | GitHub | $39.00 | — | Premium models + $70/mo credits. |
-| GitHub Copilot Max | GitHub | $100.00 | — | 20,000 AI credits/mo (10,000 base + 10,000 flex, $200 of usage); priority access to premium models. |
+| GitHub Copilot Max | GitHub | $100.00 | — | 20,000 AI credits a month ($100 base + $100 flex, $200 of usage) and 2.9x Pro+ usage; priority access to new models. |
 | Cursor Plus | Cursor | $8.00 | — | Grok models only on this tier. |
 | Cursor Premium | Cursor | $30.00 | — | 4x Plus usage; 3rd-party models at API price. |
 | Cursor Super | Cursor | $100.00 | — | 15x Plus usage. |
+| Grok Ultra | xAI | $200.00 | — | 50x Plus usage; Grok plans are sold on grok.com/pricing (cursor.com/pricing redirects there). |
 | Midjourney Basic | Midjourney | $10.00 | $8.00 | 3.3 fast hours/mo. |
 | Midjourney Standard | Midjourney | $30.00 | $24.00 | 15 fast hours + unlimited Relax images. |
 | Midjourney Pro | Midjourney | $60.00 | $48.00 | Stealth mode, 30 fast hours. |
+| Midjourney Mega | Midjourney | $120.00 | $96.00 | Top tier: unlimited images and video in Relax mode, 60 fast hours. |
 | Runway Standard | Runway | $15.00 | $12.00 | 625 credits/mo. |
 | Runway Pro | Runway | $35.00 | $28.00 | 2,250 credits/mo. |
+| Runway Max | Runway | $95.00 | $76.00 | 9,500 credits/mo, unused credits roll over for one month. |
 
 </details>
 
@@ -254,11 +258,11 @@ Image models, **USD per image** (`variants` holds the option → price map):
 
 | Model | Provider | Options (USD/image) |
 | --- | --- | --- |
-| GPT Image 2.6 | OpenAI | low $0.025 / medium $0.043 / high $0.053 |
+| GPT Image 2.6 (Sunburst / Flare) | OpenAI | low $0.025 / medium $0.043 / high $0.053 |
 | Nano Banana 2.1 (Gemini) | Google | 1K $0.0336 / 2K $0.0504 / 4K $0.113 |
 | Nano Banana 2 (Gemini 3.1 Flash Image) | Google | 1K $0.067 / 2K $0.101 / 4K $0.151 |
-| Grok Imagine Image 2.0 | xAI | $0.04 |
-| Grok Imagine Image | xAI | $0.02 |
+| Grok Imagine Image 2.0 | xAI | standard $0.04 |
+| Grok Imagine Image | xAI | standard $0.02 |
 
 Video models, **USD per second**:
 
@@ -296,7 +300,7 @@ What these numbers deliberately leave out:
 ## Related tools on aicostdesk.com
 
 - **[Interactive LLM API cost calculator](https://aicostdesk.com/llm-api-calculator)** — requests,
-  tokens, cache hit rate → monthly bill, side by side across all 21 models.
+  tokens, cache hit rate → monthly bill, side by side across all 22 models.
 - **[Subscription vs API](https://aicostdesk.com/subscription-vs-api)** — when a $20 or $200 plan
   beats metered API pricing for your volume.
 - **[Model comparisons](https://aicostdesk.com/compare/)** — head-to-head pages for 30+ pairs,
